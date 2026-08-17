@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacks — Library Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <div>
+        <div class="brand-name">Stacks</div>
+        <div class="brand-sub">Library Desk</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-num">01</span> Overview
+      </button>
+      <button class="nav-item" data-view="books">
+        <span class="nav-num">02</span> Catalog
+      </button>
+      <button class="nav-item" data-view="members">
+        <span class="nav-num">03</span> Members
+      </button>
+      <button class="nav-item" data-view="issue">
+        <span class="nav-num">04</span> Circulation
+      </button>
+      <button class="nav-item" data-view="transactions">
+        <span class="nav-num">05</span> Ledger
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div id="conn-dot" class="conn-dot"></div>
+      <span id="conn-label">connecting…</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div id="toast" class="toast"></div>
+
+    <!-- Overview -->
+    <section id="view-dashboard" class="view active">
+      <header class="view-head">
+        <h1>Overview</h1>
+        <p class="view-sub">Today's shelf, at a glance.</p>
+      </header>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Titles on shelf</div>
+          <div class="stat-value" id="stat-total-books">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Copies available</div>
+          <div class="stat-value" id="stat-available">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Registered members</div>
+          <div class="stat-value" id="stat-members">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Currently borrowed</div>
+          <div class="stat-value" id="stat-issued">—</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-label">Overdue</div>
+          <div class="stat-value" id="stat-overdue">—</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Recent circulation</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recent-txns"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="view-books" class="view">
+      <header class="view-head">
+        <h1>Catalog</h1>
+        <p class="view-sub">Every title held by the library.</p>
+      </header>
+
+      <div class="toolbar">
+        <input type="text" id="book-search" placeholder="Search by title, author, or ISBN…">
+        <button class="btn btn-primary" id="open-add-book">+ Add book</button>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Title</th><th>Author</th><th>Category</th><th>ISBN</th><th>Available</th><th></th></tr>
+            </thead>
+            <tbody id="books-table"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section id="view-members" class="view">
+      <header class="view-head">
+        <h1>Members</h1>
+        <p class="view-sub">Everyone holding a library card.</p>
+      </header>
+
+      <div class="toolbar">
+        <div></div>
+        <button class="btn btn-primary" id="open-add-member">+ Add member</button>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th></th></tr>
+            </thead>
+            <tbody id="members-table"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Circulation -->
+    <section id="view-issue" class="view">
+      <header class="view-head">
+        <h1>Circulation</h1>
+        <p class="view-sub">Check a book out, or take one back in.</p>
+      </header>
+
+      <div class="issue-grid">
+        <form class="panel form-panel" id="issue-form">
+          <div class="panel-head"><h2>Issue a book</h2></div>
+          <label>Book
+            <select id="issue-book" required></select>
+          </label>
+          <label>Member
+            <select id="issue-member" required></select>
+          </label>
+          <button type="submit" class="btn btn-primary">Issue</button>
+        </form>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Currently out</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Book</th><th>Member</th><th>Due</th><th></th></tr></thead>
+              <tbody id="active-loans"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ledger -->
+    <section id="view-transactions" class="view">
+      <header class="view-head">
+        <h1>Ledger</h1>
+        <p class="view-sub">Full history of every loan.</p>
+      </header>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Returned</th><th>Status</th></tr>
+            </thead>
+            <tbody id="all-txns"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Add Book Modal -->
+<div class="modal-backdrop" id="book-modal">
+  <form class="modal" id="book-form">
+    <h2>Add a book</h2>
+    <label>Title <input type="text" id="f-title" required></label>
+    <label>Author <input type="text" id="f-author" required></label>
+    <label>Category <input type="text" id="f-category" placeholder="e.g. Fiction"></label>
+    <label>ISBN <input type="text" id="f-isbn" placeholder="optional"></label>
+    <label>Copies <input type="number" id="f-copies" min="1" value="1" required></label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-close="book-modal">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save book</button>
+    </div>
+  </form>
+</div>
+
+<!-- Add Member Modal -->
+<div class="modal-backdrop" id="member-modal">
+  <form class="modal" id="member-form">
+    <h2>Add a member</h2>
+    <label>Full name <input type="text" id="m-name" required></label>
+    <label>Email <input type="email" id="m-email" required></label>
+    <label>Phone <input type="text" id="m-phone" placeholder="optional"></label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-close="member-modal">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save member</button>
+    </div>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
